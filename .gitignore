@@ -1,8 +1,45 @@
-
+# Python virtual environments (this repo uses "venv", not ".venv")
+venv/
 .venv/
+env/
+ENV/
 
-
-.env
-
-# Python cache files
+# Python caches / build artifacts
 __pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.pyre/
+.pytype/
+
+# Secrets and local config
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+
+# Generated at runtime by the app
+temp_input_audio_*.m4a
+langgraph_diagram.png
+
+# Logs
+*.log
+logs/
+
+# OpenCode / agent skills scaffolding
+.agents/
+skills-lock.json
+
+# Generated codebase digest (optional)
+VOICETRACE_CODEBASE.md
+
+# OS / editor leftovers
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/

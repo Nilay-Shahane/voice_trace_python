@@ -11,7 +11,7 @@ from tools.sp_text import speech_to_text_base, speech_to_text_turbo
 from tools.delete_recommendation import delete_recommendation
 from agents.text_db_agent import main
 from agents.waste_agent import build_graph as build_waste_graph
-
+from db import get_db
 
 app = FastAPI(title="VoiceTrace  Agent API", version="1.0.0")
 
@@ -30,7 +30,17 @@ class AgentQuery(BaseModel):
     query: str
     lang: str = "english"
 
-
+@app.get("/health")
+async def health():
+    try:
+        await asyncio.wait_for(get_db().command("ping"), timeout=3)
+        return {"status": "ok", "mongo": "up"}
+    except Exception as exc:
+        raise HTTPException(
+            status_code=503,
+            detail=f"MongoDB unreachable: {exc}",
+        )
+    
 @app.post("/api/speech_msg")
 async def speech_input(
     meta: str = Form(...),
